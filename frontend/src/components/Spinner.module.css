@@ -1,0 +1,14 @@
+.wrapper { display: flex; align-items: center; justify-content: center; }
+.ring {
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  animation: spin 0.7s linear infinite;
+}
+.sm .ring { width: 18px; height: 18px; }
+.md .ring { width: 32px; height: 32px; }
+.lg .ring { width: 48px; height: 48px; }
+.sm { padding: var(--space-2); }
+.md { padding: var(--space-4); }
+.lg { padding: var(--space-5); }
+@keyframes spin { to { transform: rotate(360deg); } }

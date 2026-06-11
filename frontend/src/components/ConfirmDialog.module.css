@@ -1,0 +1,18 @@
+.overlay {
+  position: fixed; inset: 0;
+  background: rgb(0 0 0 / 0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 300;
+  padding: var(--space-3);
+}
+.dialog {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.title { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.message { color: var(--color-text-muted); margin-bottom: var(--space-4); font-size: var(--text-sm); }
+.actions { display: flex; gap: var(--space-2); justify-content: flex-end; }

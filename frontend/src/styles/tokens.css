@@ -1,0 +1,56 @@
+:root {
+  /* Palette — warm terracotta/sand/sage from the pitch deck */
+  --color-primary:        #B85042;
+  --color-primary-dark:   #8f3d33;
+  --color-primary-light:  #d4726a;
+  --color-surface:        #E7E8D1;
+  --color-surface-alt:    #f4f4e8;
+  --color-accent:         #A7BEAE;
+  --color-accent-dark:    #7a9883;
+  --color-text:           #2b2b2b;
+  --color-text-muted:     #6b6b6b;
+  --color-text-inverse:   #ffffff;
+  --color-border:         #d0d1b8;
+  --color-danger:         #c0392b;
+  --color-danger-light:   #fdf0ee;
+  --color-success:        #2e7d4f;
+  --color-success-light:  #edf7f1;
+  --color-warning:        #d68910;
+  --color-warning-light:  #fef9e7;
+
+  /* Spacing scale — only use these values */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+
+  /* Typography */
+  --font-body: 'Georgia', 'Times New Roman', serif;
+  --font-ui:   system-ui, -apple-system, sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.75rem;
+  --text-2xl:  2.25rem;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold:   700;
+
+  /* Shape */
+  --radius:    10px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+
+  /* Effects */
+  --shadow:    0 2px 8px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 8px 32px rgb(0 0 0 / 0.16);
+
+  /* Transitions */
+  --transition: 0.15s ease;
+}

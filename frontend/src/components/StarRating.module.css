@@ -1,0 +1,10 @@
+.stars { display: inline-flex; gap: 2px; }
+.star { color: var(--color-border); line-height: 1; }
+.filled { color: var(--color-warning); }
+
+.sm .star { font-size: var(--text-sm); }
+.md .star { font-size: var(--text-lg); }
+.lg .star { font-size: var(--text-xl); }
+
+.interactive .star { cursor: pointer; transition: color var(--transition); }
+.interactive .star:hover { color: var(--color-warning); }
