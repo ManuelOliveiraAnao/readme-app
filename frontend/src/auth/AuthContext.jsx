@@ -17,6 +17,20 @@ export function AuthProvider({ children }) {
   }, [])
 
   async function login(credentials) {
+    // Fake auth for testing without a backend (use VITE_FAKE_AUTH=1)
+    if (import.meta.env.VITE_FAKE_AUTH) {
+      const role = credentials.username === 'admin' ? 'SYSADMIN' : 'END_USER'
+      const userData = {
+        userId:   'u-' + credentials.username,
+        username: credentials.username,
+        role,
+      }
+      setUser(userData)
+      setToken('fake-token-' + credentials.username)
+      localStorage.setItem('readme_user', JSON.stringify(userData))
+      return userData
+    }
+
     const result = await authApi.login(credentials)
     const userData = {
       userId:   result.userId,

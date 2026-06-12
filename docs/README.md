@@ -11,6 +11,8 @@ earn coins, and find everything on a map.
 | [03-WORK-DIVISION.md](03-WORK-DIVISION.md) | 4-person work split, milestones, integration contracts, team workflow |
 | [04-DEVELOPMENT-PLAN.md](04-DEVELOPMENT-PLAN.md) | Step-by-step development plan: 6 phases, every step with owner, dependencies, and "done when" checks |
 | [05-FRONTEND-SKELETON-PLAN.md](05-FRONTEND-SKELETON-PLAN.md) | Detailed build plan for the frontend skeleton (Step 0.3): 10 steps with code, day-by-day schedule, acceptance test |
+| [06-LOGIN-IMPLEMENTATION-GUIDE.md](06-LOGIN-IMPLEMENTATION-GUIDE.md) | Step-by-step guide for the Login page (Phase 1 first slice) |
+| [07-PHASE1-REMAINING-GUIDE.md](07-PHASE1-REMAINING-GUIDE.md) | Register (with strength meter), Recover, Profile — closes out Phase 1 frontend |
 
 ## Requirements traceability (from project brief)
 
