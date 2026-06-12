@@ -13,6 +13,8 @@ earn coins, and find everything on a map.
 | [05-FRONTEND-SKELETON-PLAN.md](05-FRONTEND-SKELETON-PLAN.md) | Detailed build plan for the frontend skeleton (Step 0.3): 10 steps with code, day-by-day schedule, acceptance test |
 | [06-LOGIN-IMPLEMENTATION-GUIDE.md](06-LOGIN-IMPLEMENTATION-GUIDE.md) | Step-by-step guide for the Login page (Phase 1 first slice) |
 | [07-PHASE1-REMAINING-GUIDE.md](07-PHASE1-REMAINING-GUIDE.md) | Register (with strength meter), Recover, Profile — closes out Phase 1 frontend |
+| [08-BACKEND-IMPLEMENTATION-GUIDE.md](08-BACKEND-IMPLEMENTATION-GUIDE.md) | Java/Jersey backend scaffold + Phase 1 auth implementation (Member A) |
+| [09-GCP-SETUP-GUIDE.md](09-GCP-SETUP-GUIDE.md) | One-time Google Cloud setup: project, App Engine, Firestore, Storage, deployment |
 
 ## Requirements traceability (from project brief)
 
