@@ -53,20 +53,20 @@ Pending doc: `docs/contracts.md` — should capture shared contracts (password r
 ## Current status (as of 2026-06-12)
 
 ### Done ✅
-- All documentation (docs 01–09)
+- All documentation (docs 01–09 + `docs/contracts.md`)
 - **Frontend Phase 1 complete and working** (with fake auth): Login, Register, Recover, Profile, NavBar, routing, auth context, API client
-- **Backend scaffold committed** (commit 97b308a): all packages, stubs, entities, `PasswordUtil`, `FirestoreProvider`
+- **Backend Phase 0+1 implementation complete**: all packages, entities, `PasswordUtil`, `FirestoreProvider`, `UserRepository`, `AuthService`, `AuthResource`, both filters, `UserResource` — builds clean (`mvn package` produces `target/readme-backend.war`)
 - Git repo created and pushed to GitHub
 
-### Known bug 🐛 (fix first!)
-- `backend/.../util/PasswordUtil.java` imports/uses `PBKDFKeySpec`, which **does not exist** — must be `PBEKeySpec` from `javax.crypto.spec`. Backend will not compile until fixed (3 occurrences: import + two constructor calls).
-
 ### Next up
-1. Fix PasswordUtil compile bug
-2. GCP setup (Member A, doc 09) — project, APIs, App Engine, Firestore native, service account
-3. Backend Phase 1 (Member A, doc 08 Steps 4–8): `UserRepository`, `AuthService`, `AuthResource`, both filters, admin endpoints
-4. Frontend Phase 2 (B/C/D, guides not yet written): Events pages, Books+Exchange pages, Map+Chat pages
-5. Create `docs/contracts.md`
+1. **GCP setup** (Member A, doc 09) — project, APIs, App Engine, Firestore native, service account. **This unblocks running the backend.**
+2. Local test with Firestore emulator → smoke-test all auth flows end-to-end
+3. Deploy to App Engine (`mvn appengine:deploy`)
+4. Wire frontend to real backend (remove `VITE_FAKE_AUTH=1`)
+5. Frontend Phase 2 (B/C/D, guides not yet written): Events pages, Books+Exchange pages, Map+Chat pages
+6. Phase 1 polish (deferred — not blocking M1):
+   - Recovery code persistence + email sending (currently a stub in `AuthService.requestRecovery`)
+   - `UserResource.listUsers` real pagination from Firestore (currently returns empty list)
 
 ## Backend structure
 
@@ -75,13 +75,13 @@ backend/src/main/java/pt/unl/fct/adc/readme/
 ├── RestApplication.java   @ApplicationPath("/rest"); scans resources + filters; Jackson
 ├── resources/             Thin HTTP layer
 │   ├── PingResource       GET /rest/ping → "pong" (WORKING smoke test)
-│   ├── AuthResource       register/login/logout/recover/recover-confirm (STUBS)
-│   └── UserResource       getUser/updateUser/setRole/setState/listUsers (STUBS)
-├── filters/               AuthenticationFilter + AuthorizationFilter (STUBS)
-├── services/              AuthService (STUB — no JAX-RS imports, unit-testable)
-├── repositories/          FirestoreProvider (DONE, lazy singleton) + UserRepository (STUB)
+│   ├── AuthResource       register/login/logout/recover/recover-confirm (DONE)
+│   └── UserResource       getUser/updateUser/setRole/setState/listUsers (DONE; listUsers pagination is stub)
+├── filters/               AuthenticationFilter + AuthorizationFilter (DONE)
+├── services/              AuthService (DONE — no JAX-RS imports, unit-testable; recovery email is stub)
+├── repositories/          FirestoreProvider (DONE) + UserRepository (DONE — users + tokens CRUD)
 ├── entities/              User, Token, Role (DONE — full POJOs)
-└── util/                  PasswordUtil (done except compile bug), Errors (DONE)
+└── util/                  PasswordUtil (DONE), Errors (DONE)
 ```
 
 Rules baked into the design:

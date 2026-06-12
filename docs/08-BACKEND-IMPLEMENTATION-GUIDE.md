@@ -3,6 +3,14 @@
 Implements the Java/Jersey REST backend on App Engine. Owner: **Member A**.
 Covers backend Phase 0 (scaffold) → Phase 1 (auth + RBAC).
 
+> **Status (2026-06-12)**: Phase 0 + Phase 1 code complete. All five components
+> (`UserRepository`, `AuthService`, `AuthResource`, `AuthenticationFilter` +
+> `AuthorizationFilter`, `UserResource`) implemented and `mvn package` builds
+> cleanly. Pending: GCP setup (doc 09) → emulator smoke test → deploy.
+> Known stubs left for follow-up: recovery code persistence + email send in
+> `AuthService.requestRecovery`, and Firestore pagination in
+> `UserResource.listUsers`.
+
 **Prerequisites**: GCP project must exist (see [09-GCP-SETUP-GUIDE.md](09-GCP-SETUP-GUIDE.md))
 *before* you can run anything that touches Firestore. The scaffold itself (everything
 through Step 3) can be written and `mvn compile`'d with no GCP at all.

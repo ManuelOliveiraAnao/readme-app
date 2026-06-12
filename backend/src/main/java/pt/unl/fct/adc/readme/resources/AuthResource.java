@@ -5,45 +5,75 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import pt.unl.fct.adc.readme.services.AuthService;
+import pt.unl.fct.adc.readme.repositories.UserRepository;
+import pt.unl.fct.adc.readme.util.Errors;
 
-/**
- * Auth endpoints: register, login, logout, recover.
- * Stubs for Phase 1 implementation.
- */
 @Path("/auth")
 @Produces(MediaType.APPLICATION_JSON)
 public class AuthResource {
 
+  private final AuthService authService = new AuthService(new UserRepository());
+
   @POST
   @Path("/register")
-  public void register() {
-    // Step 1.2: POST /auth/register → { username, email, password, ... }
-    // → creates user + END_USER role → returns { userId, username, role }
+  public Response register(AuthService.RegisterRequest req) {
+    try {
+      AuthService.RegisterResponse resp = authService.register(req);
+      return Response.status(201).entity(resp).build();
+    } catch (IllegalArgumentException e) {
+      return Response.status(400).entity(new Errors(e.getMessage())).build();
+    } catch (Exception e) {
+      return Response.status(500).entity(new Errors("Internal server error")).build();
+    }
   }
 
   @POST
   @Path("/login")
-  public void login() {
-    // Step 1.2: POST /auth/login → { username, password }
-    // → returns { token, userId, username, role } or 403
+  public Response login(AuthService.LoginRequest req) {
+    try {
+      AuthService.LoginResponse resp = authService.login(req);
+      return Response.ok(resp).build();
+    } catch (SecurityException e) {
+      return Response.status(403).entity(new Errors(e.getMessage())).build();
+    } catch (Exception e) {
+      return Response.status(500).entity(new Errors("Internal server error")).build();
+    }
   }
 
   @DELETE
   @Path("/logout")
-  public void logout() {
-    // Step 1.2: DELETE /auth/logout → deletes token → 204
+  public Response logout(AuthService.LogoutRequest req) {
+    try {
+      authService.logout(req.tokenId);
+      return Response.noContent().build();
+    } catch (Exception e) {
+      return Response.status(500).entity(new Errors("Internal server error")).build();
+    }
   }
 
   @POST
   @Path("/recover")
-  public void recover() {
-    // Step 1.2: POST /auth/recover → { email } → sends recovery code
+  public Response recover(AuthService.RecoveryRequest req) {
+    try {
+      authService.requestRecovery(req.email);
+      return Response.noContent().build();
+    } catch (Exception e) {
+      return Response.status(500).entity(new Errors("Internal server error")).build();
+    }
   }
 
   @POST
   @Path("/recover/confirm")
-  public void confirmRecovery() {
-    // Step 1.2: POST /auth/recover/confirm → { email, code, newPassword }
-    // → sets password + invalidates all tokens → 204
+  public Response confirmRecovery(AuthService.RecoveryConfirmRequest req) {
+    try {
+      authService.confirmRecovery(req);
+      return Response.noContent().build();
+    } catch (IllegalArgumentException e) {
+      return Response.status(400).entity(new Errors(e.getMessage())).build();
+    } catch (Exception e) {
+      return Response.status(500).entity(new Errors("Internal server error")).build();
+    }
   }
 }
