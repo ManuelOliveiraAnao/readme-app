@@ -3,7 +3,7 @@ package pt.unl.fct.adc.readme.util;
 import java.security.SecureRandom;
 import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBKDFKeySpec;
+import javax.crypto.spec.PBEKeySpec;
 
 /**
  * PasswordUtil — password strength scoring and hashing.
@@ -55,7 +55,7 @@ public class PasswordUtil {
   }
 
   private static String hash(String password, byte[] salt) throws Exception {
-    PBKDFKeySpec spec = new PBKDFKeySpec(
+    PBEKeySpec spec = new PBEKeySpec(
         password.toCharArray(),
         salt,
         ITERATIONS,
@@ -77,7 +77,7 @@ public class PasswordUtil {
     byte[] salt = Base64.getDecoder().decode(parts[1]);
     String hashB64 = parts[2];
 
-    PBKDFKeySpec spec = new PBKDFKeySpec(
+    PBEKeySpec spec = new PBEKeySpec(
         password.toCharArray(),
         salt,
         iterations,

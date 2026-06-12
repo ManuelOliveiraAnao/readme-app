@@ -15,6 +15,7 @@ earn coins, and find everything on a map.
 | [07-PHASE1-REMAINING-GUIDE.md](07-PHASE1-REMAINING-GUIDE.md) | Register (with strength meter), Recover, Profile — closes out Phase 1 frontend |
 | [08-BACKEND-IMPLEMENTATION-GUIDE.md](08-BACKEND-IMPLEMENTATION-GUIDE.md) | Java/Jersey backend scaffold + Phase 1 auth implementation (Member A) |
 | [09-GCP-SETUP-GUIDE.md](09-GCP-SETUP-GUIDE.md) | One-time Google Cloud setup: project, App Engine, Firestore, Storage, deployment |
+| [contracts.md](contracts.md) | **Integration contracts** — password rules, HTTP status semantics, auth shape, geo shape, coin/participant APIs. Changes require team sign-off |
 
 ## Requirements traceability (from project brief)
 
