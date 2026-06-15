@@ -17,6 +17,38 @@ earn coins, and find everything on a map.
 | [09-GCP-SETUP-GUIDE.md](09-GCP-SETUP-GUIDE.md) | One-time Google Cloud setup: project, App Engine, Firestore, Storage, deployment |
 | [contracts.md](contracts.md) | **Integration contracts** — password rules, HTTP status semantics, auth shape, geo shape, coin/participant APIs. Changes require team sign-off |
 
+## Code structure
+
+```
+readme-app/
+│
+├── frontend/                   ← React app (what users see)
+│   └── src/
+│       ├── auth/               ← login state, route guards
+│       ├── api/                ← all backend calls (one file per domain)
+│       ├── pages/              ← one folder per page (Login, Register, Profile...)
+│       ├── layout/             ← NavBar
+│       ├── components/         ← reusable UI pieces (MapPicker stub)
+│       └── util/               ← pure helpers (password strength)
+│
+├── backend/                    ← Java REST API (what the server runs)
+│   └── src/main/java/.../
+│       ├── resources/          ← HTTP endpoints (@Path, @GET, @POST...)
+│       ├── filters/            ← runs on every request (auth check, role check)
+│       ├── services/           ← business logic (no HTTP here)
+│       ├── repositories/       ← Firestore reads/writes
+│       ├── entities/           ← data models (User, Token, Role)
+│       └── util/               ← pure helpers (password hash, error format)
+│
+└── docs/                       ← all project documentation
+```
+
+A request flows through the backend as: `HTTP → filter → resource → service → repository → Firestore`
+
+**Who touches what:**
+- **B, C, D** — mostly `frontend/src/pages/` and `frontend/src/api/`
+- **A** — owns everything in `backend/`
+
 ## Requirements traceability (from project brief)
 
 | Req | Area | Where covered |
